@@ -38,3 +38,7 @@ If you don't have a custom domain, use `https://<tenant-subdomain>.ciamlogin.com
 ## Shortcuts
 
 This is a sample, so it uses client secrets, an in-memory token cache, and a SQLite database created at startup. In production, prefer a Managed Identity as a federated credential or a certificate, a distributed token cache, and database migrations.
+
+## License
+
+[MIT](LICENSE)
