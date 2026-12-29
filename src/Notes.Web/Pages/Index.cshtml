@@ -1,0 +1,43 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Notes";
+}
+
+<h1>Notes</h1>
+
+<ul>
+    @foreach (var note in Model.Notes)
+    {
+        <li>@note.Text</li>
+    }
+</ul>
+
+@if (Model.UnsavedText is not null)
+{
+    <p>Your note was not saved because you had to sign in again. Add it again below.</p>
+}
+
+<form method="post">
+    <label for="text">New note</label>
+    <input id="text" name="text" value="@Model.UnsavedText" required />
+    <button type="submit">Add</button>
+</form>
+
+<h2>Claims in the ID token</h2>
+
+<table>
+    <thead>
+        <tr><th>Claim</th><th>Value</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var claim in User.Claims)
+        {
+            <tr><td>@claim.Type</td><td>@claim.Value</td></tr>
+        }
+    </tbody>
+</table>
+
+<form method="post" asp-page-handler="SignOut">
+    <button type="submit">Sign out</button>
+</form>
